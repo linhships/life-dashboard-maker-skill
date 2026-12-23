@@ -1,0 +1,38 @@
+name: Starter app works
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: skills/life-dashboard-maker-skill/assets/starter
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run setup
+      - run: npm run check
+      - name: Build, start both copies, and check what each one shows
+        run: |
+          (npm run serve > serve-output.txt 2>&1 &)
+          for i in $(seq 90); do curl -s -o /dev/null http://127.0.0.1:3500/ && break; sleep 2; done
+          cat serve-output.txt
+          expect() { got=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$1"); echo "$1 -> $got"; [ "$got" = "$2" ]; }
+          for page in "" calendar meals news updates lists money settings; do expect "3400/$page" 200; done
+          for page in "" calendar updates; do expect "3500/$page" 200; done
+          for page in meals news lists money settings; do expect "3500/$page" 404; done
