@@ -1,0 +1,10 @@
+{
+  "name": "life-dashboard-maker-skill",
+  "version": "1.0.0",
+  "description": "Build a private life dashboard on your own computer, from a ready starter app: calendar, meals, briefing, photo updates, lists and money.",
+  "author": { "name": "Linh", "url": "https://github.com/linhships" },
+  "homepage": "https://github.com/linhships/life-dashboard-maker-skill",
+  "repository": "https://github.com/linhships/life-dashboard-maker-skill",
+  "license": "MIT",
+  "keywords": ["dashboard", "family", "self-hosted", "local-first", "tailscale", "nextjs"]
+}

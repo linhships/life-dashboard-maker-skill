@@ -1,0 +1,11 @@
+{
+  "name": "linhships",
+  "owner": { "name": "Linh", "url": "https://github.com/linhships" },
+  "plugins": [
+    {
+      "name": "life-dashboard-maker-skill",
+      "source": "./",
+      "description": "Build a private life dashboard on your own computer, from a ready starter app."
+    }
+  ]
+}

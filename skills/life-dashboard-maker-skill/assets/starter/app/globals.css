@@ -1,0 +1,275 @@
+@import "tailwindcss";
+
+/* How the look works
+   ------------------
+   Components use ordinary Tailwind classes (bg-white, text-slate-500,
+   rounded-2xl ...). A theme redefines what those names MEAN - "slate" is a
+   warm greige, "blue" is forest green - so one block of values repaints the
+   whole dashboard and no component knows which theme is on.
+
+   To make your own look, change the values in the first block. Keep:
+   - slate-50 equal to --background (it is the page colour),
+   - a visible step between the page and --color-white (the cards), or the
+     cards stop standing out,
+   - 50/100 pale enough for washes, 600/700 dark enough to read as text:
+     at least 4.5:1, for slate-500 and blue-600 on the page colour too.
+   components/ThemePicker.tsx previews each theme; update its swatch too. */
+
+/* Editorial: warm cream page, near-white cards, green-charcoal ink. */
+:root {
+  --background: #f4ece4;
+  --foreground: #1f2923;
+  --color-slate-50: #f4ece4;
+  --color-slate-100: #ebe1d6;
+  --color-slate-200: #e2d7c9;
+  --color-slate-300: #cfc6ba;
+  --color-slate-400: #8f978f;
+  --color-slate-500: #5d665f;
+  --color-slate-600: #4a554e;
+  --color-slate-700: #3e4a43;
+  --color-slate-800: #2d3832;
+  --color-slate-900: #1f2923;
+  --color-white: #fffdfb;
+  --color-blue-50: #e6eee6;
+  --color-blue-100: #d3e2d4;
+  --color-blue-200: #b1cdb4;
+  --color-blue-300: #86b08c;
+  --color-blue-600: #2f6b4f;
+  --color-blue-700: #265a42;
+  --color-blue-800: #1e4835;
+  --color-emerald-50: #e8f1e8;
+  --color-emerald-100: #d3e6d4;
+  --color-emerald-200: #adcfb0;
+  --color-emerald-600: #3a8a5e;
+  --color-emerald-700: #2f7150;
+  --color-rose-50: #f8e6de;
+  --color-rose-100: #f4d6c9;
+  --color-rose-200: #ecb8a5;
+  --color-rose-600: #c4614a;
+  --color-rose-700: #a64f3b;
+  --color-purple-50: #efeaf3;
+  --color-purple-100: #e2d9ea;
+  --color-purple-200: #c9b9d8;
+  --color-purple-600: #7e6aa8;
+  --color-purple-700: #67558c;
+  --color-amber-50: #f8e9dc;
+  --color-amber-100: #f4dcc8;
+  --color-amber-200: #ecc4a3;
+  --color-amber-600: #c1843a;
+  --color-amber-700: #8f5f28;
+  --color-orange-50: #f7dcc0;
+  --color-orange-100: #f6d4b0;
+  --color-orange-200: #e8a872;
+  --color-orange-600: #a65a22;
+  --color-orange-700: #86481a;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.5rem;
+
+  /* Headings: the system's own serif (New York on Apple devices). No web
+     font, so nothing to download and no jump while loading. */
+  --font-display: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+@theme inline {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Haven: calmer cream, teal and lavender. */
+html[data-theme="haven"] {
+  --background: #f2ede2;
+  --foreground: #26231d;
+  --color-slate-50: #f2ede2;
+  --color-slate-100: #e9e3d4;
+  --color-slate-200: #e2ddd0;
+  --color-slate-300: #cec7b4;
+  --color-slate-400: #a9a08a;
+  --color-slate-500: #6c6452;
+  --color-slate-600: #5b5446;
+  --color-slate-700: #524c40;
+  --color-slate-800: #3a362d;
+  --color-slate-900: #26231d;
+  --color-blue-50: #ecfaf7;
+  --color-blue-100: #d2f3ec;
+  --color-blue-200: #a6e6d9;
+  --color-blue-300: #72d3c0;
+  --color-blue-600: #18786a;
+  --color-blue-700: #14665a;
+  --color-blue-800: #146457;
+  --color-emerald-50: #eefaf3;
+  --color-emerald-100: #d3f2e2;
+  --color-emerald-200: #a7e4c5;
+  --color-emerald-600: #2fa876;
+  --color-emerald-700: #227f5b;
+  --color-rose-50: #fdf1ee;
+  --color-rose-100: #fbdfd8;
+  --color-rose-200: #f5bcae;
+  --color-rose-600: #e2694f;
+  --color-rose-700: #b84c36;
+  --color-purple-50: #f5f1fb;
+  --color-purple-100: #e8def5;
+  --color-purple-200: #d0bfed;
+  --color-purple-600: #8b6cc9;
+  --color-purple-700: #7152a8;
+  --color-orange-50: #fbe4c8;
+  --color-orange-100: #f7d4a9;
+  --color-orange-200: #f0b878;
+  --color-orange-600: #c2762a;
+  --color-orange-700: #9d5c1d;
+  --color-amber-50: #fef6ec;
+  --color-amber-100: #fce8cc;
+  --color-amber-200: #f8d3a0;
+  --color-amber-600: #d98f3b;
+  --color-amber-700: #9f6324;
+  --color-white: #fdfcf8;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.125rem;
+  --radius-2xl: 1.5rem;
+}
+
+/* Neobrutal: flat bold colour, black borders, hard shadows, sharp corners. */
+html[data-theme="neobrutal"] {
+  --background: #fdfcf2;
+  --foreground: #0a0a0a;
+  --color-slate-50: #fdfcf2;
+  --color-slate-100: #f7f4e3;
+  --color-blue-50: #fef0e7;
+  --color-blue-100: #fcdcc4;
+  --color-blue-200: #f8bb8e;
+  --color-blue-300: #f39a5c;
+  --color-blue-600: #bc4a16;
+  --color-blue-700: #a03f13;
+  --color-blue-800: #a0461e;
+  --color-emerald-50: #e9f9ee;
+  --color-emerald-100: #c9f0d6;
+  --color-emerald-200: #97e0b1;
+  --color-emerald-600: #0f9d58;
+  --color-emerald-700: #0b7a44;
+  --color-rose-50: #ffeaf0;
+  --color-rose-100: #ffc9d8;
+  --color-rose-200: #ff9db6;
+  --color-rose-600: #d6284a;
+  --color-rose-700: #a81d38;
+  --color-purple-50: #faf0fb;
+  --color-purple-100: #f0d9f5;
+  --color-purple-200: #f0bfe8;
+  --color-purple-600: #b478d9;
+  --color-purple-700: #935fb0;
+  --color-amber-50: #fff9e0;
+  --color-amber-100: #fcefa8;
+  --color-amber-200: #f9e36e;
+  --color-amber-600: #b8880a;
+  --color-amber-700: #8f6900;
+  --color-orange-50: #ffe8cc;
+  --color-orange-100: #ffd9a8;
+  --color-orange-200: #ffb14d;
+  --color-orange-600: #e07000;
+  --color-orange-700: #b35a00;
+  --radius-md: 0.1875rem;
+  --radius-lg: 0.1875rem;
+  --radius-xl: 0.3125rem;
+  --radius-2xl: 0.375rem;
+  --color-white: #ffffff;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd5e1;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #617086;
+  --color-slate-600: #475569;
+  --color-slate-700: #334155;
+  --color-slate-800: #1e293b;
+  --color-slate-900: #0f172a;
+  --font-display: var(--font-sans);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Type: serif for headings, sans for everything else. Big letters are set a
+   little tighter, small ones a little looser. */
+@layer base {
+  h1, h2 { font-family: var(--font-display); letter-spacing: -0.014em; }
+}
+:is(h1, h2):is(.text-3xl, .text-4xl, .text-5xl) { letter-spacing: -0.02em; }
+.text-xs, .text-\[11px\] { letter-spacing: 0.006em; }
+
+/* Shadows: barely there. Cards stand out by colour and a hairline. */
+.shadow-sm { --tw-shadow: 0 1px 2px 0 rgb(31 41 35 / 0.04); }
+.shadow-md, .hover\:shadow-md:hover {
+  --tw-shadow: 0 4px 12px -2px rgb(31 41 35 / 0.08), 0 1px 2px 0 rgb(31 41 35 / 0.04);
+}
+
+/* Neobrutal's borders and shadows aren't values a theme can set, so the
+   classes themselves are repainted. :where() keeps these rules weak enough
+   that a component's own classes still win. */
+:where(html[data-theme="neobrutal"]) :where(.border, .border-t, .border-b, .border-l, .border-r):where(.border-slate-200) {
+  border-color: #000;
+}
+:where(html[data-theme="neobrutal"]) .border.border-slate-200 { border-width: 2px; }
+:where(html[data-theme="neobrutal"]) .shadow-sm { box-shadow: 2px 2px 0 0 #000; }
+:where(html[data-theme="neobrutal"]) :is(.shadow-md, .hover\:shadow-md:hover) { box-shadow: 4px 4px 0 0 #000; }
+:where(html[data-theme="neobrutal"]) .menu-link { border-radius: var(--radius-md); }
+
+/* Pressing something answers at once, on the way down. It fades rather than
+   shrinks: a wide control that shrinks can slip out from under the finger
+   and swallow the tap. */
+:where(button:not(:disabled), .pressable) {
+  transition: opacity 100ms ease-out;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+:where(button:not(:disabled), .pressable):active { opacity: 0.6; }
+:where(button:not(:disabled)) { cursor: pointer; }
+
+:focus-visible { outline: 2px solid var(--color-blue-600); outline-offset: 2px; }
+
+/* Glass: only for bars that content really scrolls underneath. */
+.glass { background: var(--color-white); }
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  :root:not([data-theme="neobrutal"]) .glass {
+    background: color-mix(in srgb, var(--color-white) 78%, transparent);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root:not([data-theme]) .glass, :root .glass { background: var(--color-white) !important; backdrop-filter: none !important; }
+}
+
+/* iPhones zoom the page in when a text field under 16px is tapped, and never
+   zoom back out. */
+@media (max-width: 767.98px) {
+  input, select, textarea { font-size: max(16px, 1em); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Text written in markdown files. */
+.prose-md { font-size: 0.875rem; line-height: 1.6; color: var(--color-slate-700); overflow-wrap: anywhere; }
+.prose-md > :first-child { margin-top: 0; }
+.prose-md :is(h1, h2, h3, h4) { margin: 1.25rem 0 0.35rem; font-weight: 600; color: var(--color-slate-900); }
+.prose-md :is(h1, h2) { font-size: 1.05rem; }
+.prose-md p { margin: 0.6rem 0; }
+.prose-md ul { list-style: disc; padding-left: 1.1rem; }
+.prose-md ol { list-style: decimal; padding-left: 1.3rem; }
+.prose-md li { margin: 0.3rem 0; }
+.prose-md li::marker { color: var(--color-slate-400); }
+.prose-md .contains-task-list { list-style: none; padding-left: 0; }
+.prose-md strong { font-weight: 600; color: var(--color-slate-900); }
+.prose-md a { color: var(--color-blue-600); }
+.prose-md a:hover { text-decoration: underline; }
+.prose-md table { display: block; overflow-x: auto; font-size: 0.8125rem; }
+.prose-md :is(th, td) { padding: 0.35rem 0.75rem 0.35rem 0; text-align: left; border-bottom: 1px solid var(--color-slate-200); }
